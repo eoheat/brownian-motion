@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * monopo saigon — design tokens (see DESIGN.md).
+ * Achromatic system: paper white, ink black, a staircase of grays.
+ * Color is reserved for the simulation render only (mercury-flow).
+ */
+:root {
+  --color-paper-white: #ffffff;
+  --color-ink-black: #000000;
+  --color-carbon: #181818;
+  --color-ash: #6d6d6d;
+  --color-smoke: #9a9a9a;
+  --color-pewter: #808080;
+  --color-graphite: #636363;
+
+  /* mercury-flow — the organic gradient, only ever in the particle render */
+  --mercury-a: #a0e0ab;
+  --mercury-b: #ffac2e;
+  --mercury-c: #a52d25;
+
+  --page-max-width: 1440px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-paper-white);
+  color: var(--color-carbon);
+  font-family: var(--font-roobert), Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tabular figures for all live numeric readouts (FPS, counts, MSD). */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Hairline border in the system gray — the system's only "chrome". */
+.hairline {
+  border: 1px solid rgba(109, 109, 109, 0.35);
+}
+
+.hairline-dark {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Native range slider, restyled to monochrome pill aesthetic. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  outline: none;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 75px;
+  background: var(--color-paper-white);
+  border: none;
+}
+.range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 75px;
+  background: var(--color-paper-white);
+  border: none;
+}
+.range:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Slow rotation for the circular scroll indicator. */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+::selection {
+  background: var(--color-carbon);
+  color: var(--color-paper-white);
+}
